@@ -80,6 +80,17 @@ zstyle ':zle:*' word-chars " /=;@:{},|"
 zstyle ':zle:*' word-style unspecified
 
 # 補完
+
+# docker
+#
+# mkdir -p ~/.docker/completions
+# docker completion zsh > ~/.docker/completions/_docker
+if [[ -d ~/.docker/completions ]]; then
+  fpath=(~/.docker/completions $fpath)
+  zstyle ':completion:*:*:docker:*' option-stacking yes
+  zstyle ':completion:*:*:docker-*:*' option-stacking yes
+fi
+
 # 補完機能を有効にする
 autoload -Uz compinit
 compinit
